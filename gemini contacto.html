@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelNow | Tu Próximo Destino</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuración de fuentes y tema -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7;
+            scroll-behavior: smooth;
+            
+            /* PROPIEDADES DE FONDO APLICADAS AL BODY */
+            background-image: url('playa fondo.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* <<-- ESTA ES LA PROPIEDAD CLAVE PARA EL SCROLL */
+        }
+        
+        /* Eliminamos el fondo de la sección Hero ya que ahora está en el body */
+        .hero-bg {
+            background-image: none;
+        }
+        
+        .hero-overlay {
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+
+        /* Hacemos las secciones transparentes para que se vea el fondo fijo */
+        #inicio, #galeria, #destinos-irreales, #destinos-especiales, #contacto {
+            background-color: transparent;
+        }
+        #video { 
+            /* El video necesita un fondo sólido para verse bien */
+            background-color: rgba(247, 247, 247, 0.9); 
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- BARRA DE NAVEGACIÓN FIJA -->
+    <header class="sticky top-0 z-50 bg-white shadow-lg">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- Logo y Nombre -->
+            <div class="flex items-center space-x-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-teal-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                </svg>
+                <h1 class="text-2xl font-extrabold text-gray-900">TravelNow</h1>
+            </div>
+            <!-- Menú de Navegación -->
+            <div class="space-x-4">
+                <a href="#inicio" class="text-gray-600 hover:text-teal-600 font-medium transition duration-300">Inicio</a>
+                <a href="#galeria" class="text-gray-600 hover:text-teal-600 font-medium transition duration-300">Galería</a>
+                <a href="#destinos-irreales" class="text-gray-600 hover:text-teal-600 font-medium transition duration-300">Irreales</a>
+                <a href="#destinos-especiales" class="text-gray-600 hover:text-teal-600 font-medium transition duration-300">Especiales</a>
+                <a href="#video" class="text-gray-600 hover:text-teal-600 font-medium transition duration-300">Video</a> 
+                <a href="#contacto" class="text-white bg-teal-600 hover:bg-teal-700 px-4 py-2 rounded-full font-medium transition duration-300 shadow-md">Contacto</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 1. SECCIÓN PRINCIPAL (HERO) -->
+        <section id="inicio" class="hero-bg h-screen flex items-center justify-center text-center relative">
+            <div class="hero-overlay absolute inset-0"></div>
+            <div class="z-10 p-8">
+                <h2 class="text-5xl md:text-7xl font-bold text-white mb-4 drop-shadow-lg">¡Viaja Ahora!</h2>
+                <p class="text-xl md:text-2xl text-white font-light max-w-2xl mx-auto">
+                    Explora el mundo con <span class="font-semibold">TravelNow</span>: Experiencias inolvidables, precios inigualables.
+                </p>
+            </div>
+        </section>
+
+        <!-- 2. GALERÍA DE IMÁGENES -->
+        <section id="galeria" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center text-teal-700 mb-12">Destinos Destacados</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+               <!-- Tarjeta de Destino 1 -->
+                <div class="bg-white rounded-xl shadow-xl overflow-hidden transform hover:scale-[1.02] transition duration-300">
+                    <img src="cancun.jpg" alt="Cancun" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-900">Paraíso Costero</h3>
+                        <p class="text-gray-500 mt-2">Sol, arena y mar cristalino. Reserva tu escape a Cancun.</p>
+                    </div>
+                </div>
+
+                <!-- Tarjeta de Destino 2 -->
+                <div class="bg-white rounded-xl shadow-xl overflow-hidden transform hover:scale-[1.02] transition duration-300">
+                    <img src="quebrada.jpg" alt="Jujuy " class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-900">Aventura en los cerros</h3>
+                        <p class="text-gray-500 mt-2">Rutas de senderismo y una paleta de colores unica.</p>
+                    </div>
+                </div>
+
+                <!-- Tarjeta de Destino 3 -->
+                <div class="bg-white rounded-xl shadow-xl overflow-hidden transform hover:scale-[1.02] transition duration-300">
+                    <img src="europa.jpg" alt="Paris" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-900">Ciudad emblematica</h3>
+                        <p class="text-gray-500 mt-2">Arte, historia, gastronomia y moda.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. DESTINOS IRREALES (CON INTERACTIVIDAD) -->
+        <section id="destinos-irreales" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center text-pink-700 mb-12">Destinos Casi Irreales</h2>
+            <p class="text-center text-xl text-gray-600 mb-10 max-w-3xl mx-auto">
+                Haz clic en cualquier tarjeta para ver los detalles de estas maravillas.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Tarjeta 1: Playa Rosa. Tiene el manejador de clic -->
+                <div onclick="openModal('rosa')" class="bg-white p-6 rounded-2xl shadow-xl border-t-4 border-pink-500 hover:shadow-2xl transition duration-300 cursor-pointer hover:bg-pink-50/50">
+                    <img src="playa rosa.jpg" alt="Playa de Arena Rosa" class="w-full h-36 object-cover rounded-lg mb-4">
+                    <h3 class="text-2xl font-bold text-gray-900">Playa de Arena Rosa</h3>
+                    <p class="text-gray-500 mt-2">Camina descalzo sobre un manto de coral triturado. Un fenómeno natural que desafía la realidad.</p>
+                    <span class="mt-4 inline-block text-pink-600 font-semibold">Ver Detalles →</span>
+                </div>
+
+                <!-- Tarjeta 2: Cavernas de Cristal. Tiene el manejador de clic -->
+                <div onclick="openModal('cristal')" class="bg-white p-6 rounded-2xl shadow-xl border-t-4 border-blue-500 hover:shadow-2xl transition duration-300 cursor-pointer hover:bg-blue-50/50">
+                    <img src="cueva cristal.jpg" alt="Cavernas de Cristal Gigantes" class="w-full h-36 object-cover rounded-lg mb-4">
+                    <h3 class="text-2xl font-bold text-gray-900">Cavernas de Cristal</h3>
+                    <p class="text-gray-500 mt-2">Cristales de selenita del tamaño de árboles. Una maravilla geológica oculta bajo la superficie.</p>
+                    <span class="mt-4 inline-block text-blue-600 font-semibold">Ver Detalles →</span>
+                </div>
+
+                <!-- Tarjeta 3: Desierto de Sal. Tiene el manejador de clic -->
+                <div onclick="openModal('sal')" class="bg-white p-6 rounded-2xl shadow-xl border-t-4 border-gray-400 hover:shadow-2xl transition duration-300 cursor-pointer hover:bg-gray-50/50">
+                    <img src="espejo.jpg" alt="Desierto de Sal Reflejante" class="w-full h-36 object-cover rounded-lg mb-4">
+                    <h3 class="text-2xl font-bold text-gray-900">Espejo de Sal Infinito</h3>
+                    <p class="text-gray-500 mt-2">Donde el cielo y la tierra se fusionan en el mayor desierto de sal del mundo. Vistas fotográficas épicas.</p>
+                    <span class="mt-4 inline-block text-gray-600 font-semibold">Ver Detalles →</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. DESTINOS ESPECIALES (¡NUEVA SECCIÓN!) -->
+        <section id="destinos-especiales" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center text-teal-700 mb-12">Destinos Especiales y Únicos</h2>
+            <p class="text-center text-xl text-gray-600 mb-10 max-w-3xl mx-auto">
+                Paraísos seleccionados para la aventura y la contemplación. ¡Haz clic para explorar!
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Tarjeta 1: Aurora Boreal -->
+                <div onclick="openModal('aurora')" class="bg-white p-6 rounded-2xl shadow-xl border-t-4 border-green-500 hover:shadow-2xl transition duration-300 cursor-pointer hover:bg-green-50/50">
+                    <img src="auroras.jpg" alt="Aurora Boreal" class="w-full h-36 object-cover rounded-lg mb-4">
+                    <h3 class="text-2xl font-bold text-gray-900">Noches de Aurora Boreal</h3>
+                    <p class="text-gray-500 mt-2">Observa el espectáculo de luces más impresionante del planeta en los cielos de Islandia.</p>
+                    <span class="mt-4 inline-block text-green-600 font-semibold">Ver Detalles →</span>
+                </div>
+
+                <!-- Tarjeta 2: Tren de Lujo -->
+                <div onclick="openModal('tren')" class="bg-white p-6 rounded-2xl shadow-xl border-t-4 border-yellow-600 hover:shadow-2xl transition duration-300 cursor-pointer hover:bg-yellow-50/50">
+                    <img src="tren.jpg" alt="Tren de Lujo" class="w-full h-36 object-cover rounded-lg mb-4">
+                    <h3 class="text-2xl font-bold text-gray-900">Travesía en Tren Histórico</h3>
+                    <p class="text-gray-500 mt-2">Un viaje de lujo épico a través de paisajes remotos en un tren con servicio de cinco estrellas.</p>
+                    <span class="mt-4 inline-block text-yellow-700 font-semibold">Ver Detalles →</span>
+                </div>
+
+                <!-- Tarjeta 3: Agujero Azul -->
+                <div onclick="openModal('buceo')" class="bg-white p-6 rounded-2xl shadow-xl border-t-4 border-red-500 hover:shadow-2xl transition duration-300 cursor-pointer hover:bg-red-50/50">
+                    <img src="agujero.jpg" alt="Gran Agujero Azul" class="w-full h-36 object-cover rounded-lg mb-4">
+                    <h3 class="text-2xl font-bold text-gray-900">Buceo en Gran Agujero Azul</h3>
+                    <p class="text-gray-500 mt-2">La inmersión más profunda y mística del mundo, un reto para buzos experimentados en Belice.</p>
+                    <span class="mt-4 inline-block text-red-600 font-semibold">Ver Detalles →</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. VIDEO PROMOCIONAL -->
+        <section id="video" class="seccion">
+    <h2>Video Promocional</h2>
+    <iframe width="100%" height="700"
+      src="https://www.youtube.com/embed/eD_5Id4GciE?si=JQB2vZaqR6lI1vEA" 
+      title="Video Promocional"
+      frameborder="0"
+      allow="autoplay; fullscreen; encrypted-media"
+      allowfullscreen>
+    </iframe>
+
+        <!-- 6. FORMULARIO DE CONTACTO Y LISTA DE CONTACTOS -->
+        <section id="contacto" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center text-teal-700 mb-12">Contáctanos</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                
+                <!-- Formulario de Contacto (Guarda en LocalStorage) -->
+                <div class="bg-white p-8 rounded-2xl shadow-2xl">
+                    
+                    <!-- INDICADOR DE ESTADO LOCAL -->
+                    <div id="db-status-indicator" class="p-3 mb-4 text-sm font-medium text-purple-700 bg-purple-100 rounded-lg flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor"><path d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" /></svg>
+                        Base de Datos Local (SÓLO en este navegador).
+                    </div>
+                    
+                    <form id="contact-form" class="space-y-6">
+                        <div>
+                            <label for="nombre" class="block text-sm font-medium text-gray-700">Nombre Completo</label>
+                            <input type="text" id="nombre" name="nombre" required class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-teal-500 focus:border-teal-500 transition duration-150">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+                            <input type="email" id="email" name="email" required class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-teal-500 focus:border-teal-500 transition duration-150">
+                        </div>
+                        <div>
+                            <label for="destino" class="block text-sm font-medium text-gray-700">Destino Favorito (Ej: Hawai, Patagonia)</label>
+                            <input type="text" id="destino" name="destino" required class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-teal-500 focus:border-teal-500 transition duration-150">
+                        </div>
+                        <div>
+                            <label for="mensaje" class="block text-sm font-medium text-gray-700">Mensaje</label>
+                            <textarea id="mensaje" name="mensaje" rows="4" required class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-teal-500 focus:border-teal-500 transition duration-150"></textarea>
+                        </div>
+                        
+                        <!-- BOTÓN SIEMPRE HABILITADO -->
+                        <button type="submit" id="submit-button" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-lg text-lg font-semibold text-white bg-teal-600 hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal-500 transition duration-150 transform hover:scale-[1.01]">
+                            Enviar Solicitud
+                        </button>
+                    </form>
+
+                    <!-- Mensaje de estado/éxito -->
+                    <div id="status-message" class="mt-4 p-3 rounded-lg text-sm hidden"></div>
+
+                </div>
+                
+                <!-- Lista de Contactos Guardados -->
+                <div class="bg-gray-50 p-8 rounded-2xl shadow-xl">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6">Contactos Recibidos (Guardados Localmente)</h3>
+                    <div id="contacts-list" class="space-y-4">
+                        <p class="text-gray-500 text-center">Cargando contactos...</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Música de Ambiente -->
+        <div id="audio-container" class="fixed bottom-4 right-4 z-50 bg-teal-600 text-white p-3 rounded-full shadow-lg cursor-pointer flex items-center space-x-2 opacity-90 hover:opacity-100 transition duration-300">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.47-9.542a9 9 0 010 12.724m-9.542-2.47a5 5 0 017.072 0M10 13a2 2 0 100-4 2 2 0 000 4z" />
+            </svg>
+            <span id="audio-status" class="text-sm font-semibold">Música: Pausada</span>
+        </div>
+        
+        <!-- Audio Player: Se usa un archivo MP3 estable -->
+        <audio id="ambient-music" loop>
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+        </audio>
+
+    </main>
+
+    <footer class="bg-gray-900 text-white text-center py-8 mt-12">
+        <p>&copy; 2025 TravelNow. Todos los derechos reservados. | Implementado con LocalStorage.</p>
+    </footer>
+
+    <!-- MODAL DE DETALLES DEL DESTINO (Oculto por defecto) -->
+    <div id="destination-modal" class="fixed inset-0 bg-gray-900 bg-opacity-75 hidden items-center justify-center z-[100] p-4" onclick="closeModal()">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto transform scale-95 transition-all duration-300" onclick="event.stopPropagation()">
+            
+            <img id="modal-image" src="" alt="Imagen del Destino" class="w-full h-56 object-cover rounded-t-2xl">
+            
+            <div class="p-6 sm:p-8">
+                <h3 id="modal-title" class="text-3xl font-bold text-teal-700 mb-2"></h3>
+                <p id="modal-description" class="text-gray-600 mb-4"></p>
+                
+                <ul id="modal-features" class="space-y-2 text-sm text-gray-700 list-disc list-inside mb-6">
+                    <!-- Características cargadas por JS -->
+                </ul>
+
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <a href="#contacto" onclick="closeModal()" class="w-full sm:w-auto text-center py-3 px-6 rounded-lg font-semibold text-white bg-pink-600 hover:bg-pink-700 transition duration-150 shadow-md">
+                        ¡Quiero este Destino!
+                    </a>
+                    <button onclick="closeModal()" class="w-full sm:w-auto text-center py-3 px-6 rounded-lg font-semibold text-gray-700 bg-gray-200 hover:bg-gray-300 transition duration-150">
+                        Cerrar y Seguir Explorando
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Lógica de la Aplicación con LocalStorage -->
+    <script>
+        
+        // -----------------------
+        // 0. CONFIGURACIÓN LOCALSTORAGE
+        // -----------------------
+        const STORAGE_KEY = 'travelNowContacts';
+
+        /**
+         * Carga los contactos guardados desde localStorage.
+         * @returns {Array} Lista de contactos.
+         */
+        function loadContactsFromLocalStorage() {
+            try {
+                const json = localStorage.getItem(STORAGE_KEY);
+                return json ? JSON.parse(json) : [];
+            } catch (e) {
+                console.error("Error al cargar datos de LocalStorage:", e);
+                return [];
+            }
+        }
+        
+        /**
+         * Guarda un nuevo contacto en localStorage y actualiza la lista.
+         * @param {Object} contact - El nuevo objeto de contacto.
+         * @returns {Array} La lista completa de contactos actualizada.
+         */
+        function saveContactToLocalStorage(contact) {
+            const contacts = loadContactsFromLocalStorage();
+            
+            // Añadir metadatos
+            contact.id = Date.now();
+            contact.timestamp = Date.now(); 
+            contact.submitterId = 'local_user'; // Marcador de usuario local
+            
+            contacts.push(contact);
+            
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(contacts));
+                return contacts;
+            } catch (e) {
+                console.error("Error al guardar datos en LocalStorage:", e);
+                showStatus("Error al guardar la información. LocalStorage lleno o inaccesible.", 'error');
+                return contacts; 
+            }
+        }
+        
+        // -----------------------
+        // 1. DATOS DE DESTINOS PARA EL MODAL
+        // -----------------------
+        const destinationsData = {
+            rosa: {
+                title: "Playa de Arena Rosa (Las Bahamas)",
+                description: "Esta impresionante playa debe su color único a los fragmentos microscópicos de foraminíferos, organismos marinos con conchas de color rojo o rosa. Es un lugar idílico y poco concurrido, perfecto para lunas de miel y escapadas de lujo.",
+                image: "https://placehold.co/600x400/f472b6/ffffff?text=Playa+Rosa+Detalle",
+                features: ["Apta para snorkeling", "Arena suave y fresca", "Hoteles boutique exclusivos", "Mejor época: Invierno"]
+            },
+            cristal: {
+                title: "Cueva de los Cristales (México)",
+                description: "Situada bajo la tierra en el desierto de Chihuahua, esta cueva alberga los cristales de selenita más grandes jamás encontrados, algunos midiendo hasta 12 metros. Es una expedición de alta dificultad debido a las altas temperaturas y humedad, solo para los más aventureros.",
+                image: "https://placehold.co/600x400/3b82f6/ffffff?text=Cueva+Cristal+Detalle",
+                features: ["Acceso restringido y guiado", "Aventura geológica única", "Equipo de protección especial requerido", "No apto para claustrofóbicos"]
+            },
+            sal: {
+                title: "Salar de Uyuni (Bolivia)",
+                description: "El salar más grande del mundo se convierte en el espejo natural más impresionante después de una lluvia. Crea ilusiones ópticas increíbles y es un paraíso para los fotógrafos. Un viaje al altiplano que te dejará sin aliento.",
+                image: "https://placehold.co/600x400/9ca3af/ffffff?text=Salar+Detalle",
+                features: ["Mejor época: Estación de lluvias (enero-marzo)", "Excursiones en 4x4", "Alojamiento en hoteles de sal", "Vistas perfectas para fotografía de reflejo"]
+            },
+            aurora: {
+                title: "Aurora Boreal - Islandia",
+                description: "Una experiencia mágica bajo el cielo ártico. Las luces danzantes del norte son visibles durante la temporada de invierno, combinando aventura y paisajes volcánicos únicos.",
+                image: "https://placehold.co/600x400/10b981/ffffff?text=Aurora+Boreal",
+                features: ["Guías especializados", "Alojamiento en cabañas de cristal", "Temporada de Septiembre a Abril", "Baja contaminación lumínica"]
+            },
+            tren: {
+                title: "Transiberiano de Lujo - Rusia",
+                description: "Un viaje épico a través de continentes en uno de los trenes más lujosos del mundo. Recorre kilómetros de paisajes vírgenes con todas las comodidades de un hotel cinco estrellas.",
+                image: "https://placehold.co/600x400/ca8a04/ffffff?text=Tren+Lujo",
+                features: ["Suites privadas", "Cena gourmet a bordo", "Recorridos históricos", "Duración: 7 días o más"]
+            },
+            buceo: {
+                title: "El Gran Agujero Azul - Belice",
+                description: "Un sumidero marino circular de más de 300 metros de ancho, un paraíso para el buceo. Hogar de estalactitas gigantes y diversas especies marinas. Solo para buzos certificados.",
+                image: "https://placehold.co/600x400/ef4444/ffffff?text=Gran+Agujero+Azul",
+                features: ["Expediciones de buceo avanzadas", "Reconocido por Jacques Cousteau", "Visita a arrecifes cercanos", "Vuelos panorámicos disponibles"]
+            }
+        };
+
+        // -----------------------
+        // 2. LÓGICA DE CONTACTOS (LOCAL)
+        // -----------------------
+
+        /**
+         * Muestra un mensaje temporal de estado en la interfaz.
+         */
+        function showStatus(message, type = 'success', targetId = 'status-message') {
+            const statusDiv = document.getElementById(targetId);
+            if (!statusDiv) return;
+
+            statusDiv.textContent = message;
+            statusDiv.className = `mt-4 p-3 rounded-lg text-sm block transition-all duration-300`;
+
+            statusDiv.classList.remove('bg-green-100', 'text-green-800', 'bg-red-100', 'text-red-800');
+
+            if (type === 'success') {
+                statusDiv.classList.add('bg-green-100', 'text-green-800');
+            } else if (type === 'error') {
+                statusDiv.classList.add('bg-red-100', 'text-red-800');
+            }
+
+            setTimeout(() => {
+                statusDiv.classList.remove('block');
+                statusDiv.classList.add('hidden');
+                statusDiv.textContent = '';
+                statusDiv.className = 'mt-4 p-3 rounded-lg text-sm hidden'; 
+            }, 5000);
+        }
+
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            const form = event.target;
+            const data = {
+                nombre: form.nombre.value.trim(),
+                email: form.email.value.trim(),
+                destino: form.destino.value.trim(),
+                mensaje: form.mensaje.value.trim(),
+            };
+
+            const submitButton = document.getElementById('submit-button');
+            submitButton.disabled = true;
+            submitButton.textContent = "Guardando Localmente...";
+
+
+            try {
+                // Guarda en LocalStorage y obtiene la lista actualizada
+                const updatedContacts = saveContactToLocalStorage(data);
+                
+                // Actualiza la lista en el DOM
+                renderContacts(updatedContacts);
+                
+                form.reset();
+                showStatus("¡Gracias por contactarnos! Tu solicitud ha sido guardada localmente.");
+
+            } catch (e) {
+                console.error("Error al guardar documento local: ", e);
+                showStatus(`Error al guardar el contacto. Mensaje: ${e.message}`, 'error');
+            } finally {
+                submitButton.disabled = false;
+                submitButton.textContent = "Enviar Solicitud";
+            }
+        }
+
+        /**
+         * Carga los datos de localStorage al iniciar la aplicación.
+         */
+        function initializeLocalData() {
+            const contactsListDiv = document.getElementById('contacts-list');
+            contactsListDiv.innerHTML = '<p class="text-gray-500 text-center">Cargando lista local...</p>';
+            
+            const contacts = loadContactsFromLocalStorage();
+            renderContacts(contacts);
+        }
+
+        /**
+         * Renderiza la lista de contactos en el DOM.
+         */
+        function renderContacts(contacts) {
+            const contactsListDiv = document.getElementById('contacts-list');
+            contactsListDiv.innerHTML = '';
+            
+            // Ordenar en el cliente (en memoria) por fecha descendente
+            contacts.sort((a, b) => b.timestamp - a.timestamp);
+
+            if (contacts.length === 0) {
+                contactsListDiv.innerHTML = '<p class="text-gray-500 text-center italic">Aún no hay contactos guardados en su navegador.</p>';
+                return;
+            }
+
+            contacts.forEach(contact => {
+                const contactElement = document.createElement('div');
+                contactElement.className = 'p-4 bg-white border border-gray-200 rounded-xl shadow-md';
+                
+                const date = new Date(contact.timestamp).toLocaleString('es-ES', { dateStyle: 'short', timeStyle: 'short' });
+
+                contactElement.innerHTML = `
+                    <p class="font-bold text-lg text-teal-700">${contact.nombre}</p>
+                    <p class="text-sm text-gray-600 truncate">Email: ${contact.email}</p>
+                    <p class="text-sm font-semibold mt-1">Destino: <span class="text-pink-600">${contact.destino}</span></p>
+                    <p class="text-xs italic text-gray-400 mt-2">Mensaje: ${contact.mensaje.substring(0, 50)}...</p>
+                    <p class="text-xs text-right text-gray-400 mt-2">Guardado Localmente (${date})</p>
+                `;
+                contactsListDiv.appendChild(contactElement);
+            });
+        }
+        
+        // -----------------------
+        // 3. LÓGICA DE MODAL 
+        // -----------------------
+
+        window.openModal = function(id) {
+            const destination = destinationsData[id];
+            const modal = document.getElementById('destination-modal');
+            
+            if (!destination || !modal) return;
+
+            document.getElementById('modal-image').src = destination.image;
+            document.getElementById('modal-title').textContent = destination.title;
+            document.getElementById('modal-description').textContent = destination.description;
+            
+            const featuresList = document.getElementById('modal-features');
+            featuresList.innerHTML = ''; 
+            destination.features.forEach(feature => {
+                const li = document.createElement('li');
+                li.innerHTML = `<span class="font-medium text-teal-600">✓</span> ${feature}`;
+                featuresList.appendChild(li);
+            });
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        window.closeModal = function() {
+            const modal = document.getElementById('destination-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = '';
+            }
+        }
+        
+        // -----------------------
+        // 4. LÓGICA DE AUDIO
+        // -----------------------
+
+        const audio = document.getElementById('ambient-music');
+        const audioContainer = document.getElementById('audio-container');
+        const audioStatus = document.getElementById('audio-status');
+        let isPlaying = false;
+
+        /**
+         * Inicia o pausa la reproducción de audio, manejando la política de Autoplay.
+         */
+        function toggleAudio() {
+            if (isPlaying) {
+                audio.pause();
+                isPlaying = false;
+                audioStatus.textContent = 'Música: Pausada';
+                // Asegurar que vuelve al color base
+                audioContainer.classList.remove('bg-red-500'); 
+                audioContainer.classList.add('bg-teal-600'); 
+            } else {
+                // Intentar reproducir (debe estar dentro de un evento de interacción del usuario)
+                audio.play().then(() => {
+                    isPlaying = true;
+                    audioStatus.textContent = 'Música: Reproduciendo';
+                    // Quitar el color de error si estaba presente
+                    audioContainer.classList.remove('bg-red-500'); 
+                    audioContainer.classList.add('bg-teal-600'); 
+                }).catch(error => {
+                    // Esto ocurre si el navegador bloquea la reproducción automática.
+                    console.error("La reproducción de audio fue bloqueada por el navegador:", error);
+                    // Proporcionar feedback visual claro al usuario para que vuelva a hacer clic
+                    audioStatus.textContent = 'Toca para Reproducir';
+                    audioContainer.classList.remove('bg-teal-600');
+                    audioContainer.classList.add('bg-red-500'); // Fondo rojo para indicar el error/necesidad de acción
+                    isPlaying = false;
+                    // Mostrar un mensaje de estado temporal en el botón
+                    setTimeout(() => {
+                        audioContainer.classList.remove('bg-red-500'); 
+                        audioContainer.classList.add('bg-teal-600');
+                        audioStatus.textContent = 'Música: Pausada'; 
+                    }, 3000); 
+                });
+            }
+        }
+        
+        // -----------------------
+        // 5. CONFIGURACIÓN DE EVENT LISTENERS
+        // -----------------------
+
+        window.onload = function() {
+            // Cargar datos locales al inicio
+            initializeLocalData(); 
+            
+            // Asignar manejadores de eventos
+            document.getElementById('contact-form').addEventListener('submit', handleFormSubmit);
+            audioContainer.addEventListener('click', toggleAudio);
+            
+            // Inicializar el estado visual del botón de audio
+            audioStatus.textContent = 'Música: Pausada';
+        };
+    </script>
+</body>
+</html>
